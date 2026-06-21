@@ -7,3 +7,8 @@
   --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
   --font-serif: Georgia, 'Times New Roman', serif;
 }
+
+/* NativeWind / Tailwind v3 entry. Generated utility classes are injected here. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

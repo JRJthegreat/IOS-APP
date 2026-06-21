@@ -1,98 +1,85 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useState } from 'react';
+import { FlatList, Pressable, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { BottomTabInset, Spacing } from '@/constants/theme';
+import { AddHabitModal } from '@/features/habits/components/add-habit-modal';
+import { HabitCard } from '@/features/habits/components/habit-card';
+import { formatToday, todayKey } from '@/features/habits/date';
+import { useHabitsStore } from '@/features/habits/store';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export default function TodayScreen() {
+  const insets = useSafeAreaInsets();
+  const habits = useHabitsStore((s) => s.habits);
+  const hasHydrated = useHabitsStore((s) => s.hasHydrated);
+  const addHabit = useHabitsStore((s) => s.addHabit);
+  const removeHabit = useHabitsStore((s) => s.removeHabit);
+  const toggleDate = useHabitsStore((s) => s.toggleDate);
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const tKey = todayKey();
+  const doneToday = habits.filter((h) => h.completedDates.includes(tKey)).length;
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <View className="flex-1 bg-white dark:bg-black" style={{ paddingTop: insets.top }}>
+      <View className="flex-row items-start justify-between px-5 pb-2 pt-2">
+        <View>
+          <Text className="text-3xl font-bold text-black dark:text-white">Today</Text>
+          <Text className="text-sm text-neutral-500">{formatToday()}</Text>
+        </View>
+        <Pressable
+          onPress={() => setModalOpen(true)}
+          accessibilityLabel="Add habit"
+          className="h-11 w-11 items-center justify-center rounded-full bg-brand active:opacity-80">
+          <Text className="text-2xl leading-none text-white">+</Text>
+        </Pressable>
+      </View>
+
+      {habits.length > 0 ? (
+        <Text className="px-5 pb-2 text-sm text-neutral-500">
+          {doneToday} of {habits.length} done today
+        </Text>
+      ) : null}
+
+      {!hasHydrated ? (
+        <Text className="mt-20 text-center text-neutral-400">Loading…</Text>
+      ) : (
+        <FlatList
+          data={habits}
+          keyExtractor={(h) => h.id}
+          contentContainerStyle={{
+            paddingHorizontal: 20,
+            paddingTop: Spacing.two,
+            paddingBottom: BottomTabInset + Spacing.five,
+            gap: Spacing.three,
+          }}
+          renderItem={({ item }) => (
+            <HabitCard
+              habit={item}
+              todayKey={tKey}
+              onToggleDate={(key) => toggleDate(item.id, key)}
+              onDelete={() => removeHabit(item.id)}
+            />
+          )}
+          ListEmptyComponent={
+            <View className="mt-24 items-center px-8">
+              <Text className="text-5xl">🌱</Text>
+              <Text className="mt-4 text-center text-lg font-semibold text-black dark:text-white">
+                Build your first habit
+              </Text>
+              <Text className="mt-1 text-center text-sm text-neutral-500">
+                Tap + to add a habit and start a streak. Everything is saved on your device.
+              </Text>
+            </View>
+          }
+        />
+      )}
+
+      <AddHabitModal
+        visible={modalOpen}
+        onClose={() => setModalOpen(false)}
+        onCreate={addHabit}
+      />
+    </View>
   );
 }
-
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});
