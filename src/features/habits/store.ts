@@ -14,6 +14,8 @@ interface HabitsState {
   /** Toggle completion for a specific YYYY-MM-DD day. */
   toggleDate: (id: string, key: string) => void;
   toggleToday: (id: string) => void;
+  /** Stamp a habit's program-complete celebration so it fires only once. */
+  markProgramDone: (id: string) => void;
 }
 
 const newId = () => `${Date.now().toString(36)}-${Math.floor(Math.random() * 1e6).toString(36)}`;
@@ -28,7 +30,7 @@ export const useHabitsStore = create<HabitsState>()(
       habits: [],
       hasHydrated: false,
 
-      addHabit: ({ name, emoji, color }) =>
+      addHabit: ({ name, emoji, color, durationDays }) =>
         set((s) => ({
           habits: [
             ...s.habits,
@@ -39,11 +41,20 @@ export const useHabitsStore = create<HabitsState>()(
               color,
               createdAt: new Date().toISOString(),
               completedDates: [],
+              durationDays,
+              programDoneAt: null,
             },
           ],
         })),
 
       removeHabit: (id) => set((s) => ({ habits: s.habits.filter((h) => h.id !== id) })),
+
+      markProgramDone: (id) =>
+        set((s) => ({
+          habits: s.habits.map((h) =>
+            h.id === id ? { ...h, programDoneAt: new Date().toISOString() } : h,
+          ),
+        })),
 
       toggleDate: (id, key) =>
         set((s) => ({

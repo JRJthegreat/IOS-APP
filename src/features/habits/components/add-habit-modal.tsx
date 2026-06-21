@@ -4,6 +4,7 @@ import { Modal, Pressable, Text, TextInput, View } from 'react-native';
 import { Button } from '@/components/ui/button';
 
 import { HABIT_COLORS, HABIT_COLOR_KEYS, HABIT_EMOJIS } from '../colors';
+import { DURATION_PRESETS } from '../duration';
 import type { HabitColor, NewHabitInput } from '../types';
 
 export function AddHabitModal({
@@ -18,11 +19,14 @@ export function AddHabitModal({
   const [name, setName] = useState('');
   const [emoji, setEmoji] = useState(HABIT_EMOJIS[0]);
   const [color, setColor] = useState<HabitColor>('blue');
+  // null = ongoing (no end). Default to a 21-day window.
+  const [durationDays, setDurationDays] = useState<number | null>(21);
 
   const reset = () => {
     setName('');
     setEmoji(HABIT_EMOJIS[0]);
     setColor('blue');
+    setDurationDays(21);
   };
 
   const close = () => {
@@ -33,7 +37,7 @@ export function AddHabitModal({
   const submit = () => {
     const trimmed = name.trim();
     if (!trimmed) return;
-    onCreate({ name: trimmed, emoji, color });
+    onCreate({ name: trimmed, emoji, color, durationDays });
     close();
   };
 
@@ -90,6 +94,44 @@ export function AddHabitModal({
                 {color === c ? <Text className="text-xs font-bold text-white">✓</Text> : null}
               </Pressable>
             ))}
+          </View>
+
+          <Text className="mb-2 mt-5 text-xs font-medium uppercase text-neutral-500">Track for</Text>
+          <View className="flex-row flex-wrap gap-2">
+            {DURATION_PRESETS.map((d) => {
+              const selected = durationDays === d;
+              return (
+                <Pressable
+                  key={d}
+                  onPress={() => setDurationDays(d)}
+                  className="rounded-2xl px-4 py-2"
+                  style={{
+                    borderWidth: selected ? 2 : 1,
+                    borderColor: selected ? '#208AEF' : '#9CA3AF55',
+                    backgroundColor: selected ? '#208AEF22' : 'transparent',
+                  }}>
+                  <Text
+                    className="text-sm font-semibold"
+                    style={{ color: selected ? '#208AEF' : '#6B7280' }}>
+                    {d} days
+                  </Text>
+                </Pressable>
+              );
+            })}
+            <Pressable
+              onPress={() => setDurationDays(null)}
+              className="rounded-2xl px-4 py-2"
+              style={{
+                borderWidth: durationDays === null ? 2 : 1,
+                borderColor: durationDays === null ? '#208AEF' : '#9CA3AF55',
+                backgroundColor: durationDays === null ? '#208AEF22' : 'transparent',
+              }}>
+              <Text
+                className="text-sm font-semibold"
+                style={{ color: durationDays === null ? '#208AEF' : '#6B7280' }}>
+                ∞ Ongoing
+              </Text>
+            </Pressable>
           </View>
 
           <Button title="Create habit" onPress={submit} className="mt-7" />

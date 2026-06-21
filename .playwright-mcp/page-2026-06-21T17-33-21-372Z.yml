@@ -1,0 +1,109 @@
+- generic [ref=e4]:
+  - generic [ref=e5]:
+    - generic [ref=e9]:
+      - generic [ref=e10]:
+        - generic [ref=e11]:
+          - generic [ref=e12]: Today
+          - generic [ref=e13]: Monday, Jun 22
+        - generic [ref=e14]:
+          - generic "Settings" [ref=e15] [cursor=pointer]:
+            - generic [ref=e16]: 
+          - generic "Add habit" [ref=e17] [cursor=pointer]:
+            - generic [ref=e18]: +
+      - generic [ref=e19]: 1 of 3 done today
+      - generic [ref=e21]:
+        - generic [ref=e23]:
+          - generic [ref=e24]:
+            - generic [ref=e25]: 🔥 3-Day Challenge
+            - generic [ref=e26]: Day 1/3
+          - generic [ref=e31]: Today's logged ✓ — keep the momentum going tomorrow.
+        - generic [ref=e33]:
+          - generic [ref=e34]:
+            - generic [ref=e36]: 💪
+            - generic [ref=e37] [cursor=pointer]:
+              - generic [ref=e38]: Go to the gym
+              - generic [ref=e39]:
+                - generic [ref=e40]: 🔥 7 days
+                - generic [ref=e42]: 🥉 Bronze
+            - checkbox "Mark Go to the gym done today" [ref=e43] [cursor=pointer]:
+              - generic [ref=e44]: ✓
+          - generic [ref=e45]:
+            - generic [ref=e46] [cursor=pointer]:
+              - generic [ref=e47]: T
+              - generic [ref=e49]: ✓
+            - generic [ref=e50] [cursor=pointer]:
+              - generic [ref=e51]: W
+              - generic [ref=e53]: ✓
+            - generic [ref=e54] [cursor=pointer]:
+              - generic [ref=e55]: T
+              - generic [ref=e57]: ✓
+            - generic [ref=e58] [cursor=pointer]:
+              - generic [ref=e59]: F
+              - generic [ref=e61]: ✓
+            - generic [ref=e62] [cursor=pointer]:
+              - generic [ref=e63]: S
+              - generic [ref=e65]: ✓
+            - generic [ref=e66] [cursor=pointer]:
+              - generic [ref=e67]: S
+              - generic [ref=e69]: ✓
+            - generic [ref=e70] [cursor=pointer]:
+              - generic [ref=e71]: M
+              - generic [ref=e73]: ✓
+        - generic [ref=e75]:
+          - generic [ref=e76]:
+            - generic [ref=e78]: 💪
+            - generic [ref=e79] [cursor=pointer]:
+              - generic [ref=e80]: Read 20 minutes
+              - generic [ref=e82]: No streak yet — start today
+            - checkbox "Mark Read 20 minutes done today" [ref=e83] [cursor=pointer]
+          - generic [ref=e87]: Day 1 of 21 · 20 left
+          - generic [ref=e88]:
+            - generic [ref=e90] [cursor=pointer]: T
+            - generic [ref=e93] [cursor=pointer]: W
+            - generic [ref=e96] [cursor=pointer]: T
+            - generic [ref=e99] [cursor=pointer]: F
+            - generic [ref=e102] [cursor=pointer]: S
+            - generic [ref=e105] [cursor=pointer]: S
+            - generic [ref=e108] [cursor=pointer]: M
+        - generic [ref=e111]:
+          - generic [ref=e112]:
+            - generic [ref=e114]: 🧘
+            - generic [ref=e115] [cursor=pointer]:
+              - generic [ref=e116]: Meditate
+              - generic [ref=e118]: No streak yet — start today
+            - checkbox "Mark Meditate done today" [ref=e119] [cursor=pointer]
+          - generic [ref=e121]:
+            - generic [ref=e123]: ✓ Completed
+            - generic [ref=e124]: 18/21 days done
+          - generic [ref=e125]:
+            - generic [ref=e127] [cursor=pointer]: T
+            - generic [ref=e130] [cursor=pointer]: W
+            - generic [ref=e133] [cursor=pointer]: T
+            - generic [ref=e136] [cursor=pointer]: F
+            - generic [ref=e139] [cursor=pointer]: S
+            - generic [ref=e142] [cursor=pointer]: S
+            - generic [ref=e145] [cursor=pointer]: M
+    - tablist [ref=e148]:
+      - tab "  Today" [selected] [ref=e150] [cursor=pointer]:
+        - generic [ref=e151]:
+          - generic [ref=e153]: 
+          - generic [ref=e155]: 
+        - generic [ref=e156]: Today
+      - tab "  Progress" [ref=e158] [cursor=pointer]:
+        - generic [ref=e159]:
+          - generic [ref=e161]: 
+          - generic [ref=e163]: 
+        - generic [ref=e164]: Progress
+      - tab "  Awards" [ref=e166] [cursor=pointer]:
+        - generic [ref=e167]:
+          - generic [ref=e169]: 
+          - generic [ref=e171]: 
+        - generic [ref=e172]: Awards
+  - button "Dismiss reward" [ref=e174] [cursor=pointer]:
+    - generic [ref=e176]:
+      - generic [ref=e178]: 🎉
+      - generic [ref=e179]: Program complete!
+      - generic [ref=e180]: Meditate · 18/21 days done
+      - generic [ref=e181]:
+        - generic [ref=e183]: Share
+        - generic [ref=e185]: Nice!

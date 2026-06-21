@@ -1,0 +1,54 @@
+- generic [ref=e1]:
+  - generic [ref=e5]:
+    - generic [ref=e9]:
+      - generic [ref=e10]:
+        - generic [ref=e11]:
+          - generic [ref=e12]: Today
+          - generic [ref=e13]: Sunday, Jun 21
+        - generic [ref=e14]:
+          - generic "Settings" [ref=e15] [cursor=pointer]:
+            - generic [ref=e16]: 
+          - generic "Add habit" [ref=e17] [cursor=pointer]:
+            - generic [ref=e18]: +
+      - generic [ref=e21]:
+        - generic [ref=e22]: 🌱
+        - generic [ref=e23]: Build your first habit
+        - generic [ref=e24]: Tap + to add a habit and start a streak. Everything is saved on your device.
+    - tablist [ref=e26]:
+      - tab "  Today" [selected] [ref=e28] [cursor=pointer]:
+        - generic [ref=e29]:
+          - generic [ref=e31]: 
+          - generic [ref=e33]: 
+        - generic [ref=e34]: Today
+      - tab "  Progress" [ref=e36] [cursor=pointer]:
+        - generic [ref=e37]:
+          - generic [ref=e39]: 
+          - generic [ref=e41]: 
+        - generic [ref=e42]: Progress
+      - tab "  Awards" [ref=e44] [cursor=pointer]:
+        - generic [ref=e45]:
+          - generic [ref=e47]: 
+          - generic [ref=e49]: 
+        - generic [ref=e50]: Awards
+  - dialog [ref=e52]:
+    - generic [ref=e55] [cursor=pointer]:
+      - generic [ref=e57]: New habit
+      - textbox "e.g. Drink water" [active] [ref=e58]
+      - generic [ref=e59]: Icon
+      - generic [ref=e60]:
+        - generic [ref=e62]: 💪
+        - generic [ref=e64]: 📚
+        - generic [ref=e66]: 🧘
+        - generic [ref=e68]: 🏃
+        - generic [ref=e70]: 💧
+        - generic [ref=e72]: 🥗
+        - generic [ref=e74]: 😴
+        - generic [ref=e76]: 🧠
+        - generic [ref=e78]: ✍️
+        - generic [ref=e80]: 🎯
+        - generic [ref=e82]: 🎸
+        - generic [ref=e84]: 🧹
+      - generic [ref=e85]: Color
+      - generic [ref=e88]: ✓
+      - button "Create habit" [ref=e94]:
+        - generic [ref=e95]: Create habit

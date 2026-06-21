@@ -2,7 +2,9 @@ import { Alert, Pressable, Text, View } from 'react-native';
 
 import { HABIT_COLORS } from '../colors';
 import { lastNDays } from '../date';
+import { durationStatus } from '../duration';
 import { currentStreak } from '../stats';
+import { tierForHabit } from '../tiers';
 import type { Habit } from '../types';
 
 const WEEK = 7;
@@ -22,6 +24,8 @@ export function HabitCard({
   const completed = new Set(habit.completedDates);
   const doneToday = completed.has(todayKey);
   const streak = currentStreak(habit.completedDates);
+  const tier = tierForHabit(habit.completedDates);
+  const duration = durationStatus(habit.createdAt, habit.durationDays, habit.completedDates);
   const days = lastNDays(WEEK);
 
   const confirmDelete = () =>
@@ -41,9 +45,20 @@ export function HabitCard({
 
         <Pressable className="flex-1" onLongPress={confirmDelete} hitSlop={4}>
           <Text className="text-base font-semibold text-black dark:text-white">{habit.name}</Text>
-          <Text className="text-xs text-neutral-500">
-            {streak > 0 ? `🔥 ${streak} day${streak > 1 ? 's' : ''}` : 'No streak yet — start today'}
-          </Text>
+          <View className="mt-0.5 flex-row items-center gap-2">
+            <Text className="text-xs text-neutral-500">
+              {streak > 0 ? `🔥 ${streak} day${streak > 1 ? 's' : ''}` : 'No streak yet — start today'}
+            </Text>
+            {tier.tier !== 'none' ? (
+              <View
+                className="rounded-full px-1.5 py-0.5"
+                style={{ backgroundColor: `${tier.color}22` }}>
+                <Text className="text-[10px] font-bold" style={{ color: tier.color }}>
+                  {tier.emoji} {tier.label}
+                </Text>
+              </View>
+            ) : null}
+          </View>
         </Pressable>
 
         <Pressable
@@ -57,6 +72,35 @@ export function HabitCard({
           {doneToday ? <Text className="text-base font-bold text-white">✓</Text> : null}
         </Pressable>
       </View>
+
+      {duration.active ? (
+        <View className="mt-3">
+          {duration.isComplete ? (
+            <View className="flex-row items-center gap-2">
+              <View className="rounded-full bg-green-100 px-2 py-0.5 dark:bg-green-500/15">
+                <Text className="text-[11px] font-bold text-green-700 dark:text-green-400">
+                  ✓ Completed
+                </Text>
+              </View>
+              <Text className="text-xs text-neutral-500">
+                {duration.completed}/{duration.durationDays} days done
+              </Text>
+            </View>
+          ) : (
+            <>
+              <View className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-200 dark:bg-neutral-800">
+                <View
+                  className="h-full rounded-full"
+                  style={{ width: `${Math.round(duration.progress * 100)}%`, backgroundColor: color }}
+                />
+              </View>
+              <Text className="mt-1 text-[11px] text-neutral-500">
+                Day {duration.dayNumber} of {duration.durationDays} · {duration.remaining} left
+              </Text>
+            </>
+          )}
+        </View>
+      ) : null}
 
       <View className="mt-4 flex-row justify-between">
         {days.map((d) => {

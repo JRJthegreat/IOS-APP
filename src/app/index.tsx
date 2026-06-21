@@ -1,12 +1,17 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { FlatList, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BottomTabInset, Spacing } from '@/constants/theme';
+import { ChallengeBanner } from '@/features/challenge/components/challenge-banner';
 import { AddHabitModal } from '@/features/habits/components/add-habit-modal';
 import { HabitCard } from '@/features/habits/components/habit-card';
 import { formatToday, todayKey } from '@/features/habits/date';
 import { useHabitsStore } from '@/features/habits/store';
+import { useProgramWatch } from '@/features/habits/use-program-watch';
+import { useCelebrate } from '@/features/rewards/use-celebrate';
 
 export default function TodayScreen() {
   const insets = useSafeAreaInsets();
@@ -14,8 +19,12 @@ export default function TodayScreen() {
   const hasHydrated = useHabitsStore((s) => s.hasHydrated);
   const addHabit = useHabitsStore((s) => s.addHabit);
   const removeHabit = useHabitsStore((s) => s.removeHabit);
-  const toggleDate = useHabitsStore((s) => s.toggleDate);
+  const celebrate = useCelebrate();
+  const router = useRouter();
   const [modalOpen, setModalOpen] = useState(false);
+
+  // Fires the "Program complete!" celebration when a habit's window elapses.
+  useProgramWatch();
 
   const tKey = todayKey();
   const doneToday = habits.filter((h) => h.completedDates.includes(tKey)).length;
@@ -27,12 +36,20 @@ export default function TodayScreen() {
           <Text className="text-3xl font-bold text-black dark:text-white">Today</Text>
           <Text className="text-sm text-neutral-500">{formatToday()}</Text>
         </View>
-        <Pressable
-          onPress={() => setModalOpen(true)}
-          accessibilityLabel="Add habit"
-          className="h-11 w-11 items-center justify-center rounded-full bg-brand active:opacity-80">
-          <Text className="text-2xl leading-none text-white">+</Text>
-        </Pressable>
+        <View className="flex-row items-center gap-2">
+          <Pressable
+            onPress={() => router.push('/settings')}
+            accessibilityLabel="Settings"
+            className="h-11 w-11 items-center justify-center rounded-full bg-neutral-100 active:opacity-80 dark:bg-neutral-900">
+            <Ionicons name="settings-outline" size={20} color="#9CA3AF" />
+          </Pressable>
+          <Pressable
+            onPress={() => setModalOpen(true)}
+            accessibilityLabel="Add habit"
+            className="h-11 w-11 items-center justify-center rounded-full bg-brand active:opacity-80">
+            <Text className="text-2xl leading-none text-white">+</Text>
+          </Pressable>
+        </View>
       </View>
 
       {habits.length > 0 ? (
@@ -53,11 +70,12 @@ export default function TodayScreen() {
             paddingBottom: BottomTabInset + Spacing.five,
             gap: Spacing.three,
           }}
+          ListHeaderComponent={habits.length > 0 ? <ChallengeBanner /> : null}
           renderItem={({ item }) => (
             <HabitCard
               habit={item}
               todayKey={tKey}
-              onToggleDate={(key) => toggleDate(item.id, key)}
+              onToggleDate={(key) => celebrate(item.id, key)}
               onDelete={() => removeHabit(item.id)}
             />
           )}

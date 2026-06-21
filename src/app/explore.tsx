@@ -4,9 +4,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BottomTabInset, Spacing } from '@/constants/theme';
 import { HABIT_COLORS } from '@/features/habits/colors';
-import { lastNDays } from '@/features/habits/date';
+import { Heatmap } from '@/features/habits/components/heatmap';
+import { durationStatus } from '@/features/habits/duration';
 import { bestStreak, completionRate, currentStreak } from '@/features/habits/stats';
 import { useHabitsStore } from '@/features/habits/store';
+import { tierForHabit } from '@/features/habits/tiers';
 
 function StatTile({ label, value }: { label: string; value: string }) {
   return (
@@ -45,9 +47,9 @@ export default function ProgressScreen() {
 
         {habits.map((h) => {
           const color = HABIT_COLORS[h.color];
-          const days = lastNDays(14);
-          const completed = new Set(h.completedDates);
           const rate = Math.round(completionRate(h.completedDates, 30) * 100);
+          const tier = tierForHabit(h.completedDates);
+          const duration = durationStatus(h.createdAt, h.durationDays, h.completedDates);
           return (
             <View key={h.id} className="rounded-3xl bg-neutral-100 p-4 dark:bg-neutral-900">
               <View className="flex-row items-center gap-3">
@@ -55,20 +57,42 @@ export default function ProgressScreen() {
                 <Text className="flex-1 text-base font-semibold text-black dark:text-white">
                   {h.name}
                 </Text>
+                {tier.tier !== 'none' ? (
+                  <View
+                    className="rounded-full px-2 py-0.5"
+                    style={{ backgroundColor: `${tier.color}22` }}>
+                    <Text className="text-[11px] font-bold" style={{ color: tier.color }}>
+                      {tier.emoji} {tier.label}
+                    </Text>
+                  </View>
+                ) : null}
                 <Text className="text-xs text-neutral-500">{rate}% · 30d</Text>
               </View>
-              <View className="mt-3 flex-row flex-wrap gap-1.5">
-                {days.map((d) => (
-                  <View
-                    key={d.key}
-                    className="h-6 w-6 rounded-md"
-                    style={{ backgroundColor: completed.has(d.key) ? color : '#9CA3AF22' }}
-                  />
-                ))}
+
+              <View className="mt-3">
+                <Heatmap completedDates={h.completedDates} color={color} weeks={10} />
               </View>
-              <Text className="mt-2 text-xs text-neutral-500">
-                🔥 {currentStreak(h.completedDates)} day streak
-              </Text>
+
+              <View className="mt-3 flex-row items-center justify-between">
+                <Text className="text-xs text-neutral-500">
+                  🔥 {currentStreak(h.completedDates)} day streak
+                </Text>
+                {tier.next ? (
+                  <Text className="text-xs text-neutral-500">
+                    {tier.daysToNext} to {tier.next.emoji} {tier.next.label}
+                  </Text>
+                ) : (
+                  <Text className="text-xs text-neutral-500">Top tier 🏆</Text>
+                )}
+              </View>
+
+              {duration.active ? (
+                <Text className="mt-1 text-xs text-neutral-500">
+                  {duration.isComplete
+                    ? `✓ Completed · ${duration.completed}/${duration.durationDays} days`
+                    : `📅 Day ${duration.dayNumber} of ${duration.durationDays}`}
+                </Text>
+              ) : null}
             </View>
           );
         })}

@@ -1,0 +1,24 @@
+[    2262ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:18559
+[    2276ms] [LOG] Running application "main" with appParams:
+ {rootTag: #root, hydrate: undefined} 
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://localhost:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:4278
+[ 1269856ms] [ERROR] Failed to load resource: the server responded with a status of 502 () @ https://lcfatnkvvjwaxlbfaqij.supabase.co/functions/v1/fmp-proxy?ticker=NXT&kind=financials:0
+[ 1270360ms] [ERROR] Failed to load resource: the server responded with a status of 502 () @ https://lcfatnkvvjwaxlbfaqij.supabase.co/functions/v1/fmp-proxy?ticker=RIME&kind=financials:0
+[ 1319991ms] [ERROR] WebSocket connection to 'ws://localhost:8081/message' failed:  @ http://localhost:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:3656
+[ 1319991ms] [ERROR] WebSocket connection to 'ws://localhost:8081/hot' failed:  @ http://localhost:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:1809
+[ 1320495ms] [WARNING] Cannot connect to Metro.
+ 
+ Try the following to fix the issue:
+ - Ensure the Metro dev server is running and available on the same network as this device
+ 
+ URL: localhost:8081
+ 
+ Error: undefined @ http://localhost:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:1732
+[ 1325106ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:18559
+[ 1325125ms] [LOG] Running application "main" with appParams:
+ {rootTag: #root, hydrate: undefined} 
+Development-level warnings: ON.
+Performance optimizations: OFF. @ http://localhost:8081/index.ts.bundle?platform=web&dev=true&hot=false&lazy=true&transform.engine=hermes&transform.routerRoot=app&unstable_transformProfile=hermes-stable:4278
+[ 1327951ms] [ERROR] Failed to load resource: the server responded with a status of 502 () @ https://lcfatnkvvjwaxlbfaqij.supabase.co/functions/v1/fmp-proxy?ticker=RIME&kind=financials:0
+[ 1327951ms] [ERROR] Failed to load resource: the server responded with a status of 502 () @ https://lcfatnkvvjwaxlbfaqij.supabase.co/functions/v1/fmp-proxy?ticker=NXT&kind=financials:0

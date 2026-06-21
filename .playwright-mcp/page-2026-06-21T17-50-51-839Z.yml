@@ -1,0 +1,7 @@
+- generic [ref=e5]:
+  - generic [ref=e6]: 🌱
+  - generic [ref=e7]: Sign in
+  - generic [ref=e8]: We'll email you a 6-digit code — no password.
+  - textbox "you@example.com" [ref=e9]
+  - button "Send code" [ref=e10] [cursor=pointer]:
+    - generic [ref=e11]: Send code

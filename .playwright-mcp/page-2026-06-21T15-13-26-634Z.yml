@@ -1,0 +1,165 @@
+- generic [ref=e1]:
+  - generic [ref=e5]:
+    - generic [ref=e6]:
+      - generic:
+        - generic:
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic: Today
+                  - generic: Sunday, Jun 21
+                - generic:
+                  - generic:
+                    - generic: 
+                  - generic:
+                    - generic: +
+              - generic: 1 of 1 done today
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - generic: 🔥 3-Day Challenge
+                      - generic: Show up 3 days and earn the 🏆 Challenge Champ badge.
+                      - button:
+                        - generic: Start the challenge
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic: 💪
+                        - generic:
+                          - generic: Go to the gym
+                          - generic:
+                            - generic: 🔥 1 day
+                        - checkbox:
+                          - generic: ✓
+                      - generic:
+                        - generic:
+                          - generic: M
+                        - generic:
+                          - generic: T
+                        - generic:
+                          - generic: W
+                        - generic:
+                          - generic: T
+                        - generic:
+                          - generic: F
+                        - generic:
+                          - generic: S
+                        - generic:
+                          - generic: S
+                          - generic:
+                            - generic: ✓
+      - generic [ref=e152]:
+        - generic [ref=e153]:
+          - generic [ref=e154]:
+            - generic [ref=e155]: Achievements
+            - generic [ref=e156]: 1 of 10 unlocked
+          - button "Share" [ref=e157] [cursor=pointer]:
+            - generic [ref=e158]: Share
+        - generic [ref=e160]:
+          - generic [ref=e161]:
+            - generic [ref=e162]: Habit tiers
+            - generic [ref=e164]:
+              - generic [ref=e165]: 💪
+              - generic [ref=e167]: Go to the gym
+              - generic [ref=e170]: No tier
+          - generic [ref=e171]:
+            - button "First Step, unlocked. Tap to share." [ref=e172] [cursor=pointer]:
+              - generic [ref=e173]:
+                - generic [ref=e174]: 🌱
+                - generic [ref=e176]: Share
+              - generic [ref=e177]: First Step
+              - generic [ref=e178]: Complete a habit for the first time
+            - img "Getting Going, locked. Reach a 3-day streak":
+              - generic [ref=e179]:
+                - generic [ref=e180]: 🔥
+                - generic [ref=e181]: 🔒
+              - generic [ref=e182]: Getting Going
+              - generic [ref=e183]: Reach a 3-day streak
+              - generic [ref=e187]: 1/3
+            - img "7-Day Warrior, locked. Reach a 7-day streak":
+              - generic [ref=e188]:
+                - generic [ref=e189]: 🗡️
+                - generic [ref=e190]: 🔒
+              - generic [ref=e191]: 7-Day Warrior
+              - generic [ref=e192]: Reach a 7-day streak
+              - generic [ref=e196]: 1/7
+            - img "Fortnight, locked. Reach a 14-day streak":
+              - generic [ref=e197]:
+                - generic [ref=e198]: 🌗
+                - generic [ref=e199]: 🔒
+              - generic [ref=e200]: Fortnight
+              - generic [ref=e201]: Reach a 14-day streak
+              - generic [ref=e205]: 1/14
+            - img "Monthly Master, locked. Reach a 30-day streak":
+              - generic [ref=e206]:
+                - generic [ref=e207]: 👑
+                - generic [ref=e208]: 🔒
+              - generic [ref=e209]: Monthly Master
+              - generic [ref=e210]: Reach a 30-day streak
+              - generic [ref=e214]: 1/30
+            - img "Century, locked. Log 100 total check-ins":
+              - generic [ref=e215]:
+                - generic [ref=e216]: 💯
+                - generic [ref=e217]: 🔒
+              - generic [ref=e218]: Century
+              - generic [ref=e219]: Log 100 total check-ins
+              - generic [ref=e223]: 1/100
+            - img "Unstoppable, locked. Log 500 total check-ins":
+              - generic [ref=e224]:
+                - generic [ref=e225]: 🚀
+                - generic [ref=e226]: 🔒
+              - generic [ref=e227]: Unstoppable
+              - generic [ref=e228]: Log 500 total check-ins
+              - generic [ref=e231]: 1/500
+            - img "Collector, locked. Track 5 habits at once":
+              - generic [ref=e232]:
+                - generic [ref=e233]: 🧺
+                - generic [ref=e234]: 🔒
+              - generic [ref=e235]: Collector
+              - generic [ref=e236]: Track 5 habits at once
+              - generic [ref=e240]: 1/5
+            - img "Gold Standard, locked. Take any habit to the Gold tier (30-day streak)":
+              - generic [ref=e241]:
+                - generic [ref=e242]: 🥇
+                - generic [ref=e243]: 🔒
+              - generic [ref=e244]: Gold Standard
+              - generic [ref=e245]: Take any habit to the Gold tier (30-day streak)
+            - img "Challenge Champ, locked. Finish the 3-day challenge":
+              - generic [ref=e246]:
+                - generic [ref=e247]: 🏆
+                - generic [ref=e248]: 🔒
+              - generic [ref=e249]: Challenge Champ
+              - generic [ref=e250]: Finish the 3-day challenge
+    - tablist [ref=e26]:
+      - tab "  Today" [ref=e28] [cursor=pointer]:
+        - generic [ref=e29]:
+          - generic [ref=e31]: 
+          - generic [ref=e33]: 
+        - generic [ref=e34]: Today
+      - tab "  Progress" [ref=e36] [cursor=pointer]:
+        - generic [ref=e37]:
+          - generic [ref=e39]: 
+          - generic [ref=e41]: 
+        - generic [ref=e42]: Progress
+      - tab "  Awards" [selected] [ref=e44] [cursor=pointer]:
+        - generic [ref=e45]:
+          - generic [ref=e47]: 
+          - generic [ref=e49]: 
+        - generic [ref=e50]: Awards
+  - dialog [ref=e252]:
+    - generic [ref=e254]:
+      - generic [ref=e256]:
+        - generic [ref=e258]: 🏅
+        - generic [ref=e259]: 🔥 1-day best streak
+        - generic [ref=e260]: 1 check-ins · 1 badge earned
+        - generic [ref=e261]:
+          - generic [ref=e262]: ✅
+          - generic [ref=e263]: Built with my habit tracker
+      - generic [ref=e264]:
+        - button "Close" [active] [ref=e265] [cursor=pointer]:
+          - generic [ref=e266]: Close
+        - button "Share" [ref=e267] [cursor=pointer]:
+          - generic [ref=e268]: Share

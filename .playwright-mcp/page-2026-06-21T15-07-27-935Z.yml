@@ -1,0 +1,31 @@
+- generic [ref=e5]:
+  - generic [ref=e9]:
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - generic [ref=e12]: Today
+        - generic [ref=e13]: Sunday, Jun 21
+      - generic [ref=e14]:
+        - generic "Settings" [ref=e15] [cursor=pointer]:
+          - generic [ref=e16]: 
+        - generic "Add habit" [ref=e17] [cursor=pointer]:
+          - generic [ref=e18]: +
+    - generic [ref=e21]:
+      - generic [ref=e22]: 🌱
+      - generic [ref=e23]: Build your first habit
+      - generic [ref=e24]: Tap + to add a habit and start a streak. Everything is saved on your device.
+  - tablist [ref=e26]:
+    - tab "  Today" [selected] [ref=e28] [cursor=pointer]:
+      - generic [ref=e29]:
+        - generic [ref=e31]: 
+        - generic [ref=e33]: 
+      - generic [ref=e34]: Today
+    - tab "  Progress" [ref=e36] [cursor=pointer]:
+      - generic [ref=e37]:
+        - generic [ref=e39]: 
+        - generic [ref=e41]: 
+      - generic [ref=e42]: Progress
+    - tab "  Awards" [ref=e44] [cursor=pointer]:
+      - generic [ref=e45]:
+        - generic [ref=e47]: 
+        - generic [ref=e49]: 
+      - generic [ref=e50]: Awards
